@@ -1,0 +1,16 @@
+-- Load the Excel sheet as 'Sales Data'. Create a Date table and relationship.
+Total Sales = SUM('Sales Data'[Total_Sales])
+Total Profit = SUM('Sales Data'[Profit])
+Total Orders = DISTINCTCOUNT('Sales Data'[Order_ID])
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+Total Quantity = SUM('Sales Data'[Quantity])
+
+Date =
+CALENDAR(MIN('Sales Data'[Order_Date]), MAX('Sales Data'[Order_Date]))
+
+Sales Previous Month =
+CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH))
+
+Sales Growth % =
+DIVIDE([Total Sales] - [Sales Previous Month], [Sales Previous Month], 0)
